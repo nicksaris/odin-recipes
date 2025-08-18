@@ -1,0 +1,195 @@
+/* ---------- Design tokens ---------- */
+:root{
+    --bg: #0f1220;
+    --bg-soft: #12162a;
+    --card: #141a33;
+    --card-2:#0e1832;
+    --text: #ebedf5;
+    --text-dim:#b9c0d9;
+    --muted:#92a2ff;
+    --accent:#7aa2ff;
+    --accent-2:#6ff0c4;
+    --border: rgba(255,255,255,.08);
+    --shadow: 0 10px 30px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.35);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --gap: 16px;
+  }
+  
+  /* Auto-dark for devices already in dark mode; comment out to force theme */
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#f5f7ff; --bg-soft:#eef2ff; --card:#ffffff; --card-2:#f8faff;
+      --text:#0f1330; --text-dim:#4b4f6a; --muted:#4b64ff; --accent:#355cff; --accent-2:#16b391;
+      --border: rgba(10,20,60,.12); --shadow: 0 10px 30px rgba(40,50,120,.12), 0 2px 8px rgba(40,50,120,.08);
+    }
+  }
+  
+  /* ---------- Base / reset ---------- */
+  *,*::before,*::after{ box-sizing: border-box; }
+  html,body{ height:100%; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    color:var(--text);
+    background:
+      radial-gradient(1200px 800px at 80% -10%, rgba(122,162,255,.18), transparent 60%),
+      radial-gradient(900px 700px at -10% 20%, rgba(111,240,196,.15), transparent 55%),
+      var(--bg);
+    font: 500 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  }
+  
+  /* Make sections centered, with a readable width */
+  :is(header,main,footer){
+    width:min(100% - 32px, 960px);
+    margin-inline:auto;
+  }
+  
+  /* ---------- Header / hero ---------- */
+  header{
+    margin-block: 28px 22px;
+    padding: 20px clamp(16px, 5vw, 28px);
+    background: linear-gradient(180deg, var(--card) 0%, var(--card-2) 100%);
+    border:1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  
+  header h1{
+    margin:0 0 14px 0;
+    font-size: clamp(32px, 4.2vw, 44px);
+    line-height:1.1;
+    letter-spacing:.4px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color: transparent;
+    font-weight: 800;
+  }
+  
+  /* Header image (index + recipes) */
+  header img{
+    display:block;
+    margin: 10px auto 16px;
+    max-width: min(100%, 420px);
+    height:auto;
+    border-radius: var(--radius);
+    border:1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  
+  /* ---------- Global links as pills ---------- */
+  a{
+    color: var(--accent);
+    text-decoration: none;
+  }
+  a:hover{ color: var(--accent-2); }
+  
+  header a{
+    display:inline-block;
+    margin: 6px 6px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(122,162,255,.16), rgba(122,162,255,.08));
+    border:1px solid var(--border);
+    color: var(--text);
+    font-weight: 700;
+    letter-spacing:.2px;
+    transition: transform .12s ease, background .2s ease, box-shadow .2s ease;
+  }
+  header a:hover{
+    transform: translateY(-1px);
+    background: linear-gradient(180deg, rgba(122,162,255,.22), rgba(122,162,255,.12));
+    box-shadow: 0 6px 16px rgba(0,0,0,.22);
+  }
+  header a:active{ transform: translateY(0); }
+  
+  /* ---------- Main “card” area ---------- */
+  main{
+    background: linear-gradient(180deg, var(--card) 0%, var(--card-2) 100%);
+    border:1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: clamp(16px, 4.5vw, 28px);
+    margin-bottom: 28px;
+  }
+  
+  /* Generic content rhythm */
+  main :is(h2,h3){
+    margin: 22px 0 10px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  main p{ color: var(--text-dim); margin: 10px 0 14px; }
+  main ul, main ol{
+    margin: 10px 0 16px 22px;
+    padding:0;
+  }
+  main li{ margin: 6px 0; }
+  
+  /* Recipe feature image */
+  main img{
+    display:block;
+    margin: 4px auto 16px;
+    max-width: min(100%, 520px); /* keeps inline width safe but responsive if smaller */
+    height:auto;
+    border-radius: var(--radius-sm);
+    border:1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  
+  /* Info blocks (for lists) */
+  main ul, main ol{
+    background: rgba(122,162,255,.08);
+    border:1px dashed var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  
+  /* ---------- Footer ---------- */
+  footer{
+    color: var(--text-dim);
+    text-align:center;
+    padding: 24px 0 40px;
+    font-size: .95rem;
+  }
+  
+  /* ---------- Index-only niceties ---------- */
+  /* If index’s <main> is empty, add a soft callout so page still feels styled */
+  body:has(> main:empty)::after{
+    content: "Choose a recipe above to get started.";
+    display:block;
+    width:min(100% - 32px, 960px);
+    margin: -12px auto 32px;
+    padding: 18px 20px;
+    text-align:center;
+    background: linear-gradient(180deg, rgba(111,240,196,.12), rgba(111,240,196,.06));
+    border:1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text-dim);
+  }
+  
+  /* ---------- Small screens ---------- */
+  @media (max-width: 560px){
+    header{ padding: 18px 14px; }
+    header img{ max-width: 92%; }
+    main{ padding: 14px; }
+    main img{ max-width: 100%; }
+  }
+  
+  /* ---------- Nice focus states for accessibility ---------- */
+  :focus-visible{
+    outline: 3px solid color-mix(in oklab, var(--accent) 70%, white);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+  
+  /* ---------- Optional: subtle separators inside main ---------- */
+  main hr{
+    border: none;
+    height:1px;
+    background: var(--border);
+    margin: 18px 0;
+  }
+  
